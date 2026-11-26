@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <h1>把闲置的衣服和珠宝<br>交给下一个人继续喜欢</h1>
+  <p>每一件都拍过、戴过、被认真保存过。价格透明，数量实时。</p>
+</section>
+
+<form class="search" action="/" method="get" role="search">
+  <input type="search" name="q" value="<%= q %>" placeholder="搜一件：真丝衬衫、银戒指、珍珠耳夹…">
+  <button class="btn" type="submit">搜索</button>
+</form>
+
+<div class="chips">
+  <a class="chip <%= cat === '' ? 'on' : '' %>" href="/<%= q ? '?q=' + encodeURIComponent(q) : '' %>">全部</a>
+  <% categories.forEach(function (c) { %>
+    <a class="chip <%= cat === c ? 'on' : '' %>"
+       href="/?cat=<%= encodeURIComponent(c) %><%= q ? '&q=' + encodeURIComponent(q) : '' %>"><%= c %></a>
+  <% }) %>
+</div>
+
+<% if (items.length === 0) { %>
+  <div class="empty">
+    <p>这里还空着。</p>
+    <p class="muted">还没有符合条件的在售物品，换个词搜搜看。</p>
+  </div>
+<% } else { %>
+  <div class="grid">
+    <% items.forEach(function (item) { %>
+      <a class="card" href="/items/<%= item.id %>">
+        <div class="thumb">
+          <% if (item.has_image) { %>
+            <img src="/items/<%= item.id %>/image" alt="<%= item.title %>" loading="lazy">
+          <% } else { %>
+            <div class="thumb-fallback"><span><%= item.title.slice(0, 1) %></span></div>
+          <% } %>
+          <span class="cat-tag"><%= item.category %></span>
+        </div>
+        <div class="card-body">
+          <h3><%= item.title %></h3>
+          <p class="card-desc"><%= item.description ? item.description.slice(0, 40) : '卖家还没写描述' %></p>
+          <div class="card-foot">
+            <span class="price">¥<%= Number(item.price).toFixed(2) %></span>
+            <span class="left">剩 <%= item.quantity %> 件</span>
+          </div>
+          <p class="seller">@<%= item.seller %></p>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+<% } %>
+
+<%- include('partials/footer') %>

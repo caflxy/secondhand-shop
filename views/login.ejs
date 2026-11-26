@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<div class="auth">
+  <div class="auth-card">
+    <h1>登录</h1>
+    <p class="muted">登录后才能上架、改价、下架。</p>
+
+    <form method="post" action="/login">
+      <input type="hidden" name="next" value="<%= next %>">
+      <div class="field">
+        <label for="email">邮箱</label>
+        <input id="email" name="email" type="email" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" required autocomplete="current-password">
+      </div>
+      <button class="btn btn-block" type="submit">登录</button>
+    </form>
+
+    <p class="auth-alt">还没有账号？<a href="/register">注册一个</a></p>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

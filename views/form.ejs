@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <div>
+    <h1><%= item && item.id ? '编辑物品' : '上架新物品' %></h1>
+    <p class="muted">照片、价格、数量写清楚，买家更容易下决心。</p>
+  </div>
+</div>
+
+<% if (errors.length) { %>
+  <div class="flash flash-error">
+    <% errors.forEach(function (e) { %><div><%= e %></div><% }) %>
+  </div>
+<% } %>
+
+<form class="form-card" method="post" enctype="multipart/form-data"
+      action="<%= item && item.id ? '/items/' + item.id + '/edit' : '/items/new' %>">
+
+  <div class="field">
+    <label for="title">标题</label>
+    <input id="title" name="title" type="text" maxlength="80" required
+           placeholder="比如：90s 复古真丝衬衫 · 米白色 M 码"
+           value="<%= item && item.title ? item.title : '' %>">
+  </div>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="category">分类</label>
+      <select id="category" name="category">
+        <% categories.forEach(function (c) { %>
+          <option value="<%= c %>" <%= item && item.category === c ? 'selected' : '' %>><%= c %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="price">价格（元）</label>
+      <input id="price" name="price" type="number" step="0.01" min="0" max="9999999" required
+             value="<%= item ? Number(item.price) : '' %>">
+    </div>
+
+    <div class="field">
+      <label for="quantity">数量（件）</label>
+      <input id="quantity" name="quantity" type="number" step="1" min="0" max="999" required
+             value="<%= item ? item.quantity : 1 %>">
+    </div>
+  </div>
+
+  <div class="field">
+    <label for="description">其他说明</label>
+    <textarea id="description" name="description" rows="6" maxlength="2000"
+              placeholder="成色、尺码、瑕疵、是否包邮、怎么联系你…"><%= item && item.description ? item.description : '' %></textarea>
+  </div>
+
+  <div class="field">
+    <label for="image">照片</label>
+    <input id="image" name="image" type="file" accept="image/*">
+    <p class="hint">支持 jpg/png/webp，最大 3MB；不上传照片也能发布。</p>
+    <% if (item && item.id && item.image_data) { %>
+      <div class="current-image">
+        <img src="/items/<%= item.id %>/image" alt="当前照片">
+        <span class="muted">当前照片，重新选择会上传替换。</span>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="form-actions">
+    <button class="btn" type="submit"><%= item && item.id ? '保存修改' : '确认上架' %></button>
+    <a class="btn btn-ghost" href="/dashboard">取消</a>
+  </div>
+</form>
+
+<%- include('partials/footer') %>

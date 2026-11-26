@@ -1,0 +1,7 @@
+node_modules/
+.env
+.env.local
+pg-portable/
+.pgdata/
+*.log
+.DS_Store

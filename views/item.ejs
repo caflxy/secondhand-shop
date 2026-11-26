@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+
+<article class="detail">
+  <div class="detail-media">
+    <% if (item.image_data) { %>
+      <img src="/items/<%= item.id %>/image" alt="<%= item.title %>">
+    <% } else { %>
+      <div class="thumb-fallback big"><span><%= item.title.slice(0, 1) %></span></div>
+    <% } %>
+  </div>
+
+  <div class="detail-info">
+    <p class="crumb"><a href="/">逛一逛</a> / <a href="/?cat=<%= encodeURIComponent(item.category) %>"><%= item.category %></a></p>
+    <h1><%= item.title %></h1>
+    <p class="price price-lg">¥<%= Number(item.price).toFixed(2) %></p>
+
+    <dl class="facts">
+      <div><dt>剩余数量</dt><dd><%= item.quantity %> 件</dd></div>
+      <div><dt>分类</dt><dd><%= item.category %></dd></div>
+      <div><dt>卖家</dt><dd>@<%= item.seller %></dd></div>
+      <div><dt>状态</dt><dd><%= item.status === 'on' && item.quantity > 0 ? '在售' : (item.quantity > 0 ? '已下架' : '已售罄') %></dd></div>
+    </dl>
+
+    <section class="desc">
+      <h2>物品说明</h2>
+      <p><%= item.description || '卖家还没有补充说明。' %></p>
+    </section>
+
+    <% if (currentUser && currentUser.id === item.owner_id) { %>
+      <div class="owner-actions">
+        <a class="btn" href="/items/<%= item.id %>/edit">编辑这件</a>
+        <form action="/items/<%= item.id %>/toggle" method="post">
+          <button class="btn btn-ghost" type="submit"><%= item.status === 'on' ? '下架' : '重新上架' %></button>
+        </form>
+      </div>
+    <% } else { %>
+      <p class="hint">想买？在物品说明里找到卖家的联系方式，约个时间当面看货。</p>
+    <% } %>
+  </div>
+</article>
+
+<%- include('partials/footer') %>
