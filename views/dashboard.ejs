@@ -1,17 +1,21 @@
 <%- include('partials/header') %>
 
+<%
+  var onCount = items.filter(function (i) { return i.status === 'on' && i.quantity > 0; }).length;
+%>
+
 <div class="page-head">
   <div>
-    <h1>我的商品</h1>
-    <p class="muted">共 <%= items.length %> 件，其中在售 <%= items.filter(function (i) { return i.status === 'on' && i.quantity > 0; }).length %> 件</p>
+    <h1><%= t('dash.title') %></h1>
+    <p class="muted"><%= t('dash.count', { total: items.length, on: onCount }) %></p>
   </div>
-  <a class="btn" href="/items/new">＋ 上架新物品</a>
+  <a class="btn" href="/items/new"><%= t('dash.new') %></a>
 </div>
 
 <% if (items.length === 0) { %>
   <div class="empty">
-    <p>还没上架过东西。</p>
-    <p class="muted">拍张照片，写两句说明，就能挂上去了。</p>
+    <p><%= t('dash.empty') %></p>
+    <p class="muted"><%= t('dash.emptyHint') %></p>
   </div>
 <% } else { %>
   <div class="rows">
@@ -28,23 +32,23 @@
           <div class="row-title">
             <a href="/items/<%= item.id %>"><%= item.title %></a>
             <% if (item.status === 'on' && item.quantity > 0) { %>
-              <span class="badge badge-on">在售</span>
+              <span class="badge badge-on"><%= t('dash.on') %></span>
             <% } else if (item.status === 'off' && item.quantity > 0) { %>
-              <span class="badge badge-off">已下架</span>
+              <span class="badge badge-off"><%= t('dash.off') %></span>
             <% } else { %>
-              <span class="badge badge-sold">售罄</span>
+              <span class="badge badge-sold"><%= t('dash.sold') %></span>
             <% } %>
           </div>
-          <p class="muted"><%= item.category %> · ¥<%= Number(item.price).toFixed(2) %> · 剩 <%= item.quantity %> 件</p>
+          <p class="muted"><%= categoryLabel(item.category) %> · ¥<%= Number(item.price).toFixed(2) %> · <%= t('home.left', { n: item.quantity }) %></p>
         </div>
         <div class="row-actions">
-          <a class="link-btn" href="/items/<%= item.id %>/edit">编辑</a>
+          <a class="link-btn" href="/items/<%= item.id %>/edit"><%= t('dash.edit') %></a>
           <form action="/items/<%= item.id %>/toggle" method="post">
-            <button class="link-btn" type="submit"><%= item.status === 'on' ? '下架' : '上架' %></button>
+            <button class="link-btn" type="submit"><%= item.status === 'on' ? t('dash.unlist') : t('dash.relist') %></button>
           </form>
           <form action="/items/<%= item.id %>/delete" method="post"
-                onsubmit="return confirm('删除后无法恢复，确定删除「<%= item.title.replace(/'/g, '') %>」吗？')">
-            <button class="link-btn danger" type="submit">删除</button>
+                onsubmit="return confirm('<%= t('dash.delConfirm', { title: item.title }).replace(/'/g, '') %>')">
+            <button class="link-btn danger" type="submit"><%= t('dash.delete') %></button>
           </form>
         </div>
       </div>

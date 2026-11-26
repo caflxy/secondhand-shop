@@ -10,31 +10,32 @@
   </div>
 
   <div class="detail-info">
-    <p class="crumb"><a href="/">逛一逛</a> / <a href="/?cat=<%= encodeURIComponent(item.category) %>"><%= item.category %></a></p>
+    <p class="crumb"><a href="/"><%= t('item.crumbBrowse') %></a> / <a href="/?cat=<%= item.category %>"><%= categoryLabel(item.category) %></a></p>
     <h1><%= item.title %></h1>
     <p class="price price-lg">¥<%= Number(item.price).toFixed(2) %></p>
 
     <dl class="facts">
-      <div><dt>剩余数量</dt><dd><%= item.quantity %> 件</dd></div>
-      <div><dt>分类</dt><dd><%= item.category %></dd></div>
-      <div><dt>卖家</dt><dd>@<%= item.seller %></dd></div>
-      <div><dt>状态</dt><dd><%= item.status === 'on' && item.quantity > 0 ? '在售' : (item.quantity > 0 ? '已下架' : '已售罄') %></dd></div>
+      <div><dt><%= t('item.quantity') %></dt><dd><%= item.quantity %></dd></div>
+      <div><dt><%= t('item.category') %></dt><dd><%= categoryLabel(item.category) %></dd></div>
+      <div><dt><%= t('item.seller') %></dt><dd>@<%= item.seller %></dd></div>
+      <div><dt><%= t('item.status') %></dt>
+        <dd><%= item.quantity === 0 ? t('item.sold') : (item.status === 'on' ? t('item.on') : t('item.off')) %></dd></div>
     </dl>
 
     <section class="desc">
-      <h2>物品说明</h2>
-      <p><%= item.description || '卖家还没有补充说明。' %></p>
+      <h2><%= t('item.descTitle') %></h2>
+      <p><%= item.description || t('item.descEmpty') %></p>
     </section>
 
     <% if (currentUser && currentUser.id === item.owner_id) { %>
       <div class="owner-actions">
-        <a class="btn" href="/items/<%= item.id %>/edit">编辑这件</a>
+        <a class="btn" href="/items/<%= item.id %>/edit"><%= t('item.edit') %></a>
         <form action="/items/<%= item.id %>/toggle" method="post">
-          <button class="btn btn-ghost" type="submit"><%= item.status === 'on' ? '下架' : '重新上架' %></button>
+          <button class="btn btn-ghost" type="submit"><%= item.status === 'on' ? t('item.unlist') : t('item.relist') %></button>
         </form>
       </div>
     <% } else { %>
-      <p class="hint">想买？在物品说明里找到卖家的联系方式，约个时间当面看货。</p>
+      <p class="hint"><%= t('item.buyerHint') %></p>
     <% } %>
   </div>
 </article>

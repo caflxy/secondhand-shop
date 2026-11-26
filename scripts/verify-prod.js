@@ -36,9 +36,9 @@ const upload = (title, category, price, qty, desc, img) => {
     console.log('登录 ->', res.status);
   }
 
-  await upload('90s 复古真丝衬衫 · 米白 M 码', '衣服', '168', '1',
+  await upload('90s 复古真丝衬衫 · 米白 M 码', 'clothing', '168', '1',
     '真丝面料，垂坠感很好，只穿过两次。\n衣长 62cm，肩宽 39cm。\n同城可面交。', 'shirt.jpg');
-  await upload('淡水珍珠耳夹 · 6mm 一对', '珠宝', '120', '1',
+  await upload('淡水珍珠耳夹 · 6mm 一对', 'jewelry', '120', '1',
     '无耳洞友好，夹力适中。\n珍珠 6mm，近正圆。\n盒子还在。', 'earrings.jpg');
 
   const home = await fetch(BASE + '/');
@@ -66,3 +66,4 @@ const upload = (title, category, price, qty, desc, img) => {
   const back = await (await fetch(BASE + '/')).text();
   console.log('恢复上架后卡片数:', (back.match(/class="card"/g) || []).length);
 })();
+

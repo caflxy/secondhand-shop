@@ -1,36 +1,44 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="<%= lang === 'en' ? 'en' : 'zh-CN' %>">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= title %> · 拾光集</title>
-  <meta name="description" content="个人二手衣物与珠宝，一件一件慢慢挑。">
+  <title><%= title %> · <%= lang === 'en' ? 'Shiguangji' : '拾光集' %></title>
+  <meta name="description" content="<%= t('brand.tagline') %>">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="/">
-      <span class="brand-mark">拾</span>
-      <span class="brand-text">拾光集<small>二手衣物 · 珠宝</small></span>
+      <span class="brand-mark"><%= lang === 'en' ? 'S' : '拾' %></span>
+      <span class="brand-text"><%= lang === 'en' ? 'Shiguangji' : '拾光集' %><small><%= t('brand.tagline') %></small></span>
     </a>
+
     <nav class="nav">
-      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>">逛一逛</a>
+      <a href="/" class="<%= currentPath === '/' ? 'active' : '' %>"><%= t('nav.browse') %></a>
       <% if (currentUser) { %>
-        <a href="/dashboard" class="<%= currentPath === '/dashboard' ? 'active' : '' %>">我的商品</a>
-        <a href="/items/new" class="<%= currentPath === '/items/new' ? 'active' : '' %>">＋ 上架</a>
+        <a href="/dashboard" class="<%= currentPath === '/dashboard' ? 'active' : '' %>"><%= t('nav.myItems') %></a>
+        <a href="/items/new" class="<%= currentPath === '/items/new' ? 'active' : '' %>"><%= t('nav.newItem') %></a>
         <span class="who"><%= currentUser.nickname %></span>
         <form action="/logout" method="post" class="inline-form">
-          <button type="submit" class="link-btn">退出</button>
+          <button type="submit" class="link-btn"><%= t('nav.logout') %></button>
         </form>
       <% } else { %>
-        <a href="/login" class="<%= currentPath === '/login' ? 'active' : '' %>">登录</a>
-        <a href="/register" class="btn btn-sm">注册</a>
+        <a href="/login" class="<%= currentPath === '/login' ? 'active' : '' %>"><%= t('nav.login') %></a>
+        <a href="/register" class="btn btn-sm"><%= t('nav.register') %></a>
       <% } %>
+
+      <div class="lang-switch">
+        <a href="/lang/zh?next=<%= encodeURIComponent(currentUrl) %>"
+           class="<%= lang === 'zh' ? 'on' : '' %>" title="中文">中文</a>
+        <a href="/lang/en?next=<%= encodeURIComponent(currentUrl) %>"
+           class="<%= lang === 'en' ? 'on' : '' %>" title="English">EN</a>
+      </div>
     </nav>
   </header>
 
   <% if (flash) { %>
-    <div class="flash flash-<%= flash.type %>"><%= flash.msg %></div>
+    <div class="flash flash-<%= flash.type %>"><%= t(flash.key, flash.vars) %></div>
   <% } %>
 
   <main class="page">

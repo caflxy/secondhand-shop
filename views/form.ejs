@@ -2,14 +2,14 @@
 
 <div class="page-head">
   <div>
-    <h1><%= item && item.id ? '编辑物品' : '上架新物品' %></h1>
-    <p class="muted">照片、价格、数量写清楚，买家更容易下决心。</p>
+    <h1><%= item && item.id ? t('form.titleEdit') : t('form.titleNew') %></h1>
+    <p class="muted"><%= t('form.subtitle') %></p>
   </div>
 </div>
 
 <% if (errors.length) { %>
   <div class="flash flash-error">
-    <% errors.forEach(function (e) { %><div><%= e %></div><% }) %>
+    <% errors.forEach(function (e) { %><div><%= t(e) %></div><% }) %>
   </div>
 <% } %>
 
@@ -17,56 +17,56 @@
       action="<%= item && item.id ? '/items/' + item.id + '/edit' : '/items/new' %>">
 
   <div class="field">
-    <label for="title">标题</label>
+    <label for="title"><%= t('form.title') %></label>
     <input id="title" name="title" type="text" maxlength="80" required
-           placeholder="比如：90s 复古真丝衬衫 · 米白色 M 码"
+           placeholder="<%= t('form.phTitle') %>"
            value="<%= item && item.title ? item.title : '' %>">
   </div>
 
   <div class="field-row">
     <div class="field">
-      <label for="category">分类</label>
+      <label for="category"><%= t('form.category') %></label>
       <select id="category" name="category">
         <% categories.forEach(function (c) { %>
-          <option value="<%= c %>" <%= item && item.category === c ? 'selected' : '' %>><%= c %></option>
+          <option value="<%= c.key %>" <%= item && item.category === c.key ? 'selected' : '' %>><%= categoryLabel(c.key) %></option>
         <% }) %>
       </select>
     </div>
 
     <div class="field">
-      <label for="price">价格（元）</label>
+      <label for="price"><%= t('form.price') %></label>
       <input id="price" name="price" type="number" step="0.01" min="0" max="9999999" required
              value="<%= item ? Number(item.price) : '' %>">
     </div>
 
     <div class="field">
-      <label for="quantity">数量（件）</label>
+      <label for="quantity"><%= t('form.qty') %></label>
       <input id="quantity" name="quantity" type="number" step="1" min="0" max="999" required
              value="<%= item ? item.quantity : 1 %>">
     </div>
   </div>
 
   <div class="field">
-    <label for="description">其他说明</label>
+    <label for="description"><%= t('form.desc') %></label>
     <textarea id="description" name="description" rows="6" maxlength="2000"
-              placeholder="成色、尺码、瑕疵、是否包邮、怎么联系你…"><%= item && item.description ? item.description : '' %></textarea>
+              placeholder="<%= t('form.phDesc') %>"><%= item && item.description ? item.description : '' %></textarea>
   </div>
 
   <div class="field">
-    <label for="image">照片</label>
+    <label for="image"><%= t('form.photo') %></label>
     <input id="image" name="image" type="file" accept="image/*">
-    <p class="hint">支持 jpg/png/webp，最大 3MB；不上传照片也能发布。</p>
+    <p class="hint"><%= t('form.photoHint') %></p>
     <% if (item && item.id && item.image_data) { %>
       <div class="current-image">
-        <img src="/items/<%= item.id %>/image" alt="当前照片">
-        <span class="muted">当前照片，重新选择会上传替换。</span>
+        <img src="/items/<%= item.id %>/image" alt="">
+        <span class="muted"><%= t('form.currentImage') %></span>
       </div>
     <% } %>
   </div>
 
   <div class="form-actions">
-    <button class="btn" type="submit"><%= item && item.id ? '保存修改' : '确认上架' %></button>
-    <a class="btn btn-ghost" href="/dashboard">取消</a>
+    <button class="btn" type="submit"><%= item && item.id ? t('form.submitSave') : t('form.submitNew') %></button>
+    <a class="btn btn-ghost" href="/dashboard"><%= t('form.cancel') %></a>
   </div>
 </form>
 

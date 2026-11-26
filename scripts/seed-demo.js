@@ -40,7 +40,7 @@ async function main() {
   const items = [
     {
       title: '90s 复古真丝衬衫 · 米白 M 码',
-      category: '衣服',
+      category: 'clothing',
       price: '168',
       quantity: '1',
       description: '真丝面料，垂坠感很好。只穿过两次，无勾丝。\n衣长 62cm，肩宽 39cm，适合 158–168cm。\n同城可地铁站面交，微信见描述末尾。',
@@ -48,7 +48,7 @@ async function main() {
     },
     {
       title: '素圈银戒指 · 925 银 12 号',
-      category: '珠宝',
+      category: 'jewelry',
       price: '88',
       quantity: '2',
       description: '去年买的，戴过几次，抛光后跟新的一样。\n12 号圈口，克重 3.1g，可改圈。\n附赠擦银布。',
@@ -56,7 +56,7 @@ async function main() {
     },
     {
       title: '淡水珍珠耳夹 · 6mm 一对',
-      category: '珠宝',
+      category: 'jewelry',
       price: '120',
       quantity: '1',
       description: '无耳洞友好，夹力适中不痛。\n珍珠 6mm，近正圆，轻微天然生长纹。\n盒子还在。',
@@ -106,3 +106,4 @@ main().catch((e) => {
   console.error('失败：', e);
   process.exit(1);
 });
+
